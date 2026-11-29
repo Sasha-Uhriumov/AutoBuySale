@@ -1,6 +1,6 @@
 package com.sasha.autobuysale.entity;
 
-public class AppearanceCondition {
+public class Condition {
 
     private String color;
     private String steeringWheel;
