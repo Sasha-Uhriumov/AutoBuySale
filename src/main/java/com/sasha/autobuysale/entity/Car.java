@@ -44,4 +44,8 @@ public class Car {
 
     @Column(name = "cleared_customs", nullable = false)
     private Boolean clearedCustoms;
+
+    @OneToOne
+    @JoinColumn(name = "condition_id")
+    private Condition condition;
 }
