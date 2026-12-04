@@ -45,7 +45,7 @@ public class Car {
     @Column(name = "cleared_customs", nullable = false)
     private Boolean clearedCustoms;
 
-    @OneToOne
-    @JoinColumn(name = "condition_id")
+    @OneToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "condition_id", nullable = false, unique = true)
     private Condition condition;
 }
