@@ -38,22 +38,29 @@ class CarServiceTest {
     void createCar() {
 
         Long id = 1L;
+        String brand = "BMW";
+        String model = "M4";
+        int year = 2014;
+        int mileage = 20000;
+        String generation = "F80";
+        String bodyType = "Coupe";
+        String vin = "rer3e39f9r4kr455efdef";
 
         CreateCarDTO createCarDTO = new CreateCarDTO();
 
-        createCarDTO.setBrand("BMW");
-        createCarDTO.setModel("M4");
-        createCarDTO.setYear(Year.of(2014));
-        createCarDTO.setMileage(20000);
-        createCarDTO.setGeneration("F82");
-        createCarDTO.setBodyType("Coupe");
-        createCarDTO.setVin("rer3e39f9r4kr455efdef");
+        createCarDTO.setBrand(brand);
+        createCarDTO.setModel(model);
+        createCarDTO.setYear(Year.of(year));
+        createCarDTO.setMileage(mileage);
+        createCarDTO.setGeneration(generation);
+        createCarDTO.setBodyType(bodyType);
+        createCarDTO.setVin(vin);
         createCarDTO.setClearedCustoms(ClearedCustoms.YES);
 
         Car car = CarMapper.toEntity(createCarDTO);
         car.setId(id);
 
-        when(carRepository.existsByVin("rer3e39f9r4kr455efdef")).thenReturn(false);
+        when(carRepository.existsByVin(vin)).thenReturn(false);
         when(carRepository.save(any(Car.class))).thenReturn(car);
 
         ResponseCarDTO responseCarDTO = carService.createCar(createCarDTO);
@@ -61,13 +68,13 @@ class CarServiceTest {
 
         Assertions.assertNotNull(responseCarDTO);
         Assertions.assertEquals(id, responseCarDTO.getId());
-        Assertions.assertEquals("BMW", responseCarDTO.getBrand());
-        Assertions.assertEquals("M4", responseCarDTO.getModel());
-        Assertions.assertEquals(Year.of(2014), responseCarDTO.getYear());
-        Assertions.assertEquals(20000, responseCarDTO.getMileage());
-        Assertions.assertEquals("F82", responseCarDTO.getGeneration());
-        Assertions.assertEquals("Coupe", responseCarDTO.getBodyType());
-        Assertions.assertEquals("rer3e39f9r4kr455efdef", responseCarDTO.getVin());
+        Assertions.assertEquals(brand, responseCarDTO.getBrand());
+        Assertions.assertEquals(model, responseCarDTO.getModel());
+        Assertions.assertEquals(Year.of(year), responseCarDTO.getYear());
+        Assertions.assertEquals(mileage, responseCarDTO.getMileage());
+        Assertions.assertEquals(generation, responseCarDTO.getGeneration());
+        Assertions.assertEquals(bodyType, responseCarDTO.getBodyType());
+        Assertions.assertEquals(vin, responseCarDTO.getVin());
         Assertions.assertEquals(ClearedCustoms.YES, responseCarDTO.getClearedCustoms());
     }
     @Test
