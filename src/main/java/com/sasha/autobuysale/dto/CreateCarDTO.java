@@ -42,4 +42,5 @@ public class CreateCarDTO {
     @NotNull(message = "Cleared customs must be not null")
     private ClearedCustoms clearedCustoms;
 
+    private CreateConditionDTO carCondition;
 }
