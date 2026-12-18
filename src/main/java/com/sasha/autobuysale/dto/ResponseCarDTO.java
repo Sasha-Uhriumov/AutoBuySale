@@ -19,4 +19,5 @@ public class ResponseCarDTO {
     private String bodyType;
     private String vin;
     private ClearedCustoms clearedCustoms;
+    private ResponseConditionDTO responseCondition;
 }
