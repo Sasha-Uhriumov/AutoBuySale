@@ -17,4 +17,5 @@ public class UpdateCarDTO {
     private String generation;
     private String bodyType;
     private ClearedCustoms clearedCustoms;
+    private CreateConditionDTO createConditionDTO;
 }
