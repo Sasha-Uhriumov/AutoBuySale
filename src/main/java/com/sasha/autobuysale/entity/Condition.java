@@ -20,16 +20,16 @@ public class Condition {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "color", length = 40, nullable = false)
+    @Column(name = "color", length = 40, nullable = true)
     private String color;
 
-    @Column(name = "steering_wheel", length = 20, nullable = false)
+    @Column(name = "steering_wheel", length = 20, nullable = true)
     private String steeringWheel;
 
-    @Column(name = "owner_count", nullable = false)
+    @Column(name = "owner_count", nullable = true)
     private Integer ownerCount;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "car_condition", length = 10, nullable = false)
+    @Column(name = "car_condition", length = 10, nullable = true)
     private CarCondition carCondition;
 }
