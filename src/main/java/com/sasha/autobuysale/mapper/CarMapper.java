@@ -25,6 +25,8 @@ public class CarMapper {
             car.setClearedCustoms(false);
         }
 
+        car.setCondition(ConditionMapper.toEntity(createCarDTO.getCarConditionDTO()));
+
         return car;
     }
 
@@ -45,6 +47,8 @@ public class CarMapper {
         } else {
             responseCarDTO.setClearedCustoms(ClearedCustoms.NO);
         }
+
+        responseCarDTO.setResponseCondition(ConditionMapper.fromEntity(car.getCondition()));
 
         return responseCarDTO;
     }
