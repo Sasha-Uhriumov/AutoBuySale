@@ -4,6 +4,7 @@ import com.sasha.autobuysale.dto.CreateCarDTO;
 import com.sasha.autobuysale.dto.ResponseCarDTO;
 import com.sasha.autobuysale.dto.UpdateCarDTO;
 import com.sasha.autobuysale.entity.Car;
+import com.sasha.autobuysale.entity.Condition;
 import com.sasha.autobuysale.enums.ClearedCustoms;
 
 public class CarMapper {
@@ -75,6 +76,15 @@ public class CarMapper {
         }
         if (updateCarDTO.getClearedCustoms() != null) {
             car.setClearedCustoms(ClearedCustoms.YES.equals(updateCarDTO.getClearedCustoms()));
+        }
+
+        if (updateCarDTO.getUpdateCarConditionDTO() != null) {
+            if (car.getCondition() == null) {
+                car.setCondition(new Condition());
+            }
+            ConditionMapper.updateCarCondition(
+                            car.getCondition(),
+                            updateCarDTO.getUpdateCarConditionDTO());
         }
         return car;
     }
