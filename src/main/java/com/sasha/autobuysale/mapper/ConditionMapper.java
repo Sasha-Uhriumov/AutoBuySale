@@ -21,6 +21,7 @@ public class ConditionMapper {
     public static ResponseConditionDTO fromEntity(Condition condition) {
         ResponseConditionDTO responseConditionDTO = new ResponseConditionDTO();
 
+        responseConditionDTO.setId(condition.getId());
         responseConditionDTO.setColor(condition.getColor());
         responseConditionDTO.setSteeringWheel(condition.getSteeringWheel());
         responseConditionDTO.setOwnerCount(condition.getOwnerCount());
