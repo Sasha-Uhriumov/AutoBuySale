@@ -26,7 +26,12 @@ public class CarMapper {
             car.setClearedCustoms(false);
         }
 
-        car.setCondition(ConditionMapper.toEntity(createCarDTO.getCarConditionDTO()));
+        if (createCarDTO.getCarConditionDTO() != null) {
+            if (car.getCondition() == null) {
+                car.setCondition(new Condition());
+            }
+            car.setCondition(ConditionMapper.toEntity(createCarDTO.getCarConditionDTO()));
+            }
 
         return car;
     }
@@ -49,7 +54,11 @@ public class CarMapper {
             responseCarDTO.setClearedCustoms(ClearedCustoms.NO);
         }
 
-        responseCarDTO.setResponseCondition(ConditionMapper.fromEntity(car.getCondition()));
+        if (car.getCondition() != null) {
+            responseCarDTO.setResponseCondition(ConditionMapper.fromEntity(car.getCondition()));
+        } else {
+            responseCarDTO.setResponseCondition(null);
+        }
 
         return responseCarDTO;
     }
