@@ -1,15 +1,16 @@
 package com.sasha.autobuysale.service;
 
-import com.sasha.autobuysale.dto.CarSearchDTO;
-import com.sasha.autobuysale.dto.CreateCarDTO;
-import com.sasha.autobuysale.dto.ResponseCarDTO;
-import com.sasha.autobuysale.dto.UpdateCarDTO;
+import com.sasha.autobuysale.dto.*;
 import com.sasha.autobuysale.entity.Car;
+import com.sasha.autobuysale.entity.Condition;
+import com.sasha.autobuysale.enums.CarCondition;
 import com.sasha.autobuysale.enums.ClearedCustoms;
 import com.sasha.autobuysale.exception.CarExists;
 import com.sasha.autobuysale.exception.CarNotFound;
 import com.sasha.autobuysale.mapper.CarMapper;
+import com.sasha.autobuysale.mapper.ConditionMapper;
 import com.sasha.autobuysale.repository.CarRepository;
+import org.checkerframework.checker.units.qual.C;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -77,6 +78,79 @@ class CarServiceTest {
         Assertions.assertEquals(vin, responseCarDTO.getVin());
         Assertions.assertEquals(ClearedCustoms.YES, responseCarDTO.getClearedCustoms());
     }
+
+    @Test
+    void createCar_WithCondition() {
+
+        // Create Car
+        Long carId = 1L;
+        String brand = "BMW";
+        String model = "M4";
+        int year = 2014;
+        int mileage = 20000;
+        String generation = "F80";
+        String bodyType = "Coupe";
+        String vin = "rer3e39f9r4kr455efdef";
+        ClearedCustoms clearedCustoms = ClearedCustoms.YES;
+
+
+        // Create Condition
+        Long conditionId = 1L;
+        String color = "red";
+        String steeringWheel = "left";
+        Integer ownerCount = 3;
+        CarCondition carCondition = CarCondition.NEW;
+
+        CreateConditionDTO createConditionDTO = new CreateConditionDTO();
+        createConditionDTO.setColor(color);
+        createConditionDTO.setSteeringWheel(steeringWheel);
+        createConditionDTO.setOwnerCount(ownerCount);
+        createConditionDTO.setCarCondition(carCondition);
+
+        CreateCarDTO createCarDTO = new CreateCarDTO();
+        createCarDTO.setBrand(brand);
+        createCarDTO.setModel(model);
+        createCarDTO.setYear(Year.of(year));
+        createCarDTO.setMileage(mileage);
+        createCarDTO.setGeneration(generation);
+        createCarDTO.setBodyType(bodyType);
+        createCarDTO.setVin(vin);
+        createCarDTO.setClearedCustoms(clearedCustoms);
+        createCarDTO.setCarConditionDTO(createConditionDTO);
+
+        Condition condition = ConditionMapper.toEntity(createConditionDTO);
+        condition.setId(conditionId);
+
+        Car car = CarMapper.toEntity(createCarDTO);
+        car.setId(carId);
+        car.setCondition(condition);
+
+        when(carRepository.existsByVin(vin)).thenReturn(false);
+        when(carRepository.save(any(Car.class))).thenReturn(car);
+        ResponseCarDTO responseCarDTO = carService.createCar(createCarDTO);
+        verify(carRepository, times(1)).save(any(Car.class));
+
+        // car
+        Assertions.assertNotNull(responseCarDTO);
+        Assertions.assertEquals(carId, responseCarDTO.getId());
+        Assertions.assertEquals(brand, responseCarDTO.getBrand());
+        Assertions.assertEquals(model, responseCarDTO.getModel());
+        Assertions.assertEquals(Year.of(year), responseCarDTO.getYear());
+        Assertions.assertEquals(mileage, responseCarDTO.getMileage());
+        Assertions.assertEquals(generation, responseCarDTO.getGeneration());
+        Assertions.assertEquals(bodyType, responseCarDTO.getBodyType());
+        Assertions.assertEquals(vin, responseCarDTO.getVin());
+        Assertions.assertEquals(ClearedCustoms.YES, responseCarDTO.getClearedCustoms());
+
+        // Condition
+        Assertions.assertNotNull(responseCarDTO.getResponseCondition());
+        Assertions.assertEquals(conditionId, responseCarDTO.getResponseCondition().getId());
+        Assertions.assertEquals(color, responseCarDTO.getResponseCondition().getColor());
+        Assertions.assertEquals(steeringWheel, responseCarDTO.getResponseCondition().getSteeringWheel());
+        Assertions.assertEquals(ownerCount, responseCarDTO.getResponseCondition().getOwnerCount());
+        Assertions.assertEquals(carCondition, responseCarDTO.getResponseCondition().getCarCondition());
+    }
+
     @Test
     void createCar_shouldThrowCarExists_whenVinAlreadyExists() {
 
